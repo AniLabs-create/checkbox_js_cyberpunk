@@ -1,0 +1,502 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&display=swap');
+
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #050510;
+
+    color: #00ffff;
+
+    font-family: "Orbitron", sans-serif;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+
+/* =========================
+   BACKGROUND GRID
+========================= */
+
+body::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 255, 255, 0.06) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 255, 255, 0.06) 1px,
+            transparent 1px
+        );
+
+    background-size: 40px 40px;
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   SCANLINES
+========================= */
+
+body::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(255, 255, 255, 0.025) 4px
+    );
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    width: 420px;
+
+    padding: 35px;
+
+    background: rgba(5, 5, 20, 0.95);
+
+    border: 1px solid #00ffff;
+
+    position: relative;
+
+    box-shadow:
+        0 0 10px #00ffff,
+        0 0 30px rgba(0, 255, 255, 0.4),
+        inset 0 0 30px rgba(0, 255, 255, 0.05);
+
+    clip-path: polygon(
+        0 0,
+        95% 0,
+        100% 5%,
+        100% 100%,
+        5% 100%,
+        0 95%
+    );
+}
+
+
+/* =========================
+   TOP LINE
+========================= */
+
+.top-line {
+    width: 100%;
+
+    height: 3px;
+
+    background: #ff00ff;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 0 5px #ff00ff,
+        0 0 15px #ff00ff;
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+h1 {
+    font-size: 30px;
+
+    letter-spacing: 3px;
+
+    color: #00ffff;
+
+    text-shadow:
+        0 0 5px #00ffff,
+        0 0 15px #00ffff;
+
+    margin-bottom: 8px;
+}
+
+
+.subtitle {
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: #ff00ff;
+
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 0 5px #ff00ff;
+}
+
+
+/* =========================
+   TERMINAL
+========================= */
+
+.terminal-line {
+    font-size: 12px;
+
+    color: #888;
+
+    border-left: 2px solid #ff00ff;
+
+    padding-left: 10px;
+
+    margin-bottom: 25px;
+}
+
+.terminal-line span {
+    color: #ff00ff;
+
+    text-shadow:
+        0 0 8px #ff00ff;
+}
+
+
+/* =========================
+   SECTION TITLE
+========================= */
+
+.section-title {
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: #888;
+
+    margin-top: 25px;
+
+    margin-bottom: 15px;
+
+    border-bottom: 1px solid #222;
+
+    padding-bottom: 8px;
+}
+
+
+/* =========================
+   OPTIONS
+========================= */
+
+.option {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 15px 0;
+
+    padding: 10px;
+
+    border-left: 2px solid transparent;
+
+    transition: 0.2s;
+}
+
+
+.option:hover {
+    border-left: 2px solid #00ffff;
+
+    background: rgba(0, 255, 255, 0.05);
+
+    padding-left: 15px;
+
+    box-shadow:
+        inset 5px 0 10px rgba(0, 255, 255, 0.05);
+}
+
+
+/* =========================
+   CHECKBOX / RADIO
+========================= */
+
+input {
+    appearance: none;
+
+    width: 18px;
+
+    height: 18px;
+
+    border: 2px solid #00ffff;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    position: relative;
+
+    box-shadow:
+        0 0 5px rgba(0, 255, 255, 0.5);
+
+    transition: 0.2s;
+}
+
+
+/* Radio buttons */
+
+input[type="radio"] {
+    border-radius: 50%;
+}
+
+
+/* Checked */
+
+input:checked {
+    background: #00ffff;
+
+    box-shadow:
+        0 0 5px #00ffff,
+        0 0 15px #00ffff,
+        0 0 30px #00ffff;
+}
+
+
+/* Radio inner circle */
+
+input[type="radio"]:checked::after {
+    content: "";
+
+    position: absolute;
+
+    width: 6px;
+
+    height: 6px;
+
+    background: #050510;
+
+    border-radius: 50%;
+
+    top: 4px;
+    left: 4px;
+}
+
+
+/* Checkbox */
+
+input[type="checkbox"]:checked::after {
+    content: "✓";
+
+    position: absolute;
+
+    color: #050510;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    left: 1px;
+
+    top: -2px;
+}
+
+
+/* =========================
+   LABEL
+========================= */
+
+label {
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+    color: #ddd;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.option:hover label {
+    color: #00ffff;
+
+    text-shadow:
+        0 0 8px #00ffff;
+}
+
+
+/* =========================
+   EXECUTE BUTTON
+========================= */
+
+button {
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 15px;
+
+    background: transparent;
+
+    border: 2px solid #ff00ff;
+
+    color: #ff00ff;
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    position: relative;
+
+    transition: 0.2s;
+
+    box-shadow:
+        0 0 8px rgba(255, 0, 255, 0.5);
+}
+
+
+button:hover {
+    background: #ff00ff;
+
+    color: #050510;
+
+    box-shadow:
+        0 0 10px #ff00ff,
+        0 0 25px #ff00ff,
+        0 0 50px rgba(255, 0, 255, 0.5);
+}
+
+
+button:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================
+   RESULTS
+========================= */
+
+.results {
+    margin-top: 25px;
+
+    min-height: 60px;
+
+    padding: 15px;
+
+    background: rgba(0, 255, 255, 0.03);
+
+    border: 1px solid #222;
+}
+
+
+#subResult,
+#languageResult {
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+    line-height: 1.8;
+
+    color: #00ff88;
+
+    text-shadow:
+        0 0 6px #00ff88;
+}
+
+
+/* =========================
+   SYSTEM STATUS
+========================= */
+
+.system-status {
+    margin-top: 20px;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: #555;
+
+    text-align: right;
+}
+
+
+.system-status span {
+    color: #00ff88;
+
+    text-shadow:
+        0 0 6px #00ff88;
+}
+
+
+/* =========================
+   BOTTOM LINE
+========================= */
+
+.bottom-line {
+    height: 2px;
+
+    width: 60%;
+
+    background: #00ffff;
+
+    margin-top: 20px;
+
+    box-shadow:
+        0 0 8px #00ffff;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 500px) {
+
+    .container {
+        width: 90%;
+
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+}
